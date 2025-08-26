@@ -4,8 +4,10 @@ import { PlatformStatisticsDTO, TopUserStatsDTO } from "@/app/types/stats";
 import { motion } from "framer-motion"
 import { Users, BookOpen, Medal } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useTranslations } from "next-intl";
 
 export default function LiveStats() {
+  const t = useTranslations("stats");
  
   const [topStudents, setTopStudents] = useState<TopUserStatsDTO[]>([
     {
@@ -13,7 +15,7 @@ export default function LiveStats() {
       firstName: "Alice",
       lastName: "Smith",
       avatar: "/images/alice.jpg",
-      gradeLabel: "Grade A",
+      gradeLabel: "A",
       totalQuestions: 120,
     },
     {
@@ -21,7 +23,7 @@ export default function LiveStats() {
       firstName: "Bob",
       lastName: "Johnson",
       avatar: "/images/bob.jpg",
-      gradeLabel: "Grade B",
+      gradeLabel: "B",
       totalQuestions: 100,
     },
     {
@@ -29,7 +31,7 @@ export default function LiveStats() {
       firstName: "Charlie",
       lastName: "Brown",
       avatar: "/images/charlie.jpg",
-      gradeLabel: "Grade C",
+      gradeLabel: "C",
       totalQuestions: 80,
     },
   ]);
@@ -97,7 +99,7 @@ export default function LiveStats() {
     <div className="py-20 px-6 bg-gradient-to-b from-blue-50 to-white">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-          Statistiques en <span className="text-blue-600">direct</span>
+          {t("title.left")} <span className="text-blue-600">{t("title.right")}</span>
         </h2>
 
         <motion.div
@@ -117,7 +119,7 @@ export default function LiveStats() {
             <motion.h3 variants={numberVariants} className="text-4xl font-bold text-blue-600 mb-2">
               {platformStats?.totalUsers}
             </motion.h3>
-            <p className="text-gray-600">Élèves inscrits</p>
+            <p className="text-gray-600">{t("users")}</p>
           </motion.div>
 
           <motion.div
@@ -130,7 +132,7 @@ export default function LiveStats() {
             <motion.h3 variants={numberVariants} className="text-4xl font-bold text-blue-600 mb-2">
             {platformStats?.totalLevels}
             </motion.h3>
-            <p className="text-gray-600">Niveaux créés</p>
+            <p className="text-gray-600">{t("levels")}</p>
           </motion.div>
 
           <motion.div
@@ -143,15 +145,14 @@ export default function LiveStats() {
             <motion.h3 variants={numberVariants} className="text-4xl font-bold text-blue-600 mb-2">
             {platformStats?.completedExercises}
             </motion.h3>
-            <p className="text-gray-600">Exercices complétés</p>
+            <p className="text-gray-600">{t("exercises")}</p>
           </motion.div>
         </motion.div>
 
-        <h3 className="text-2xl font-bold text-center mb-8 text-gray-800">🏆 Nos top 3 champions</h3>
+        <h3 className="text-2xl font-bold text-center mb-8 text-gray-800">{t("top3")}</h3>
 
         <div className="flex flex-col md:flex-row justify-center items-center md:items-end gap-6 max-w-3xl mx-auto">
           {filteredTopStudents?.map((student, index) => {
-            // Determine height based on position (2nd place is tallest)
             const heights = ["h-72", "h-64", "h-60"]
             const positions = [ "order-1","order-2", "order-3"]
             const medals = ["🥇", "🥈",  "🥉"]
@@ -178,11 +179,11 @@ export default function LiveStats() {
                   </div>
                   <h4 className="text-xl font-bold mt-2 text-gray-800">{student.firstName + " " + student.lastName.slice(0,1).toUpperCase()}</h4>
                   {student.gradeLabel && (
-            <div className="text-sm text-gray-500 font-medium">{student.gradeLabel}</div>
+            <div className="text-sm text-gray-500 font-medium">{t(`grade.${student.gradeLabel}`)}</div>
           )}
                   <div className="flex items-center gap-2 mt-1">
                     <BookOpen className="h-5 w-5 text-blue-500" />
-                    <p className="font-medium">{student.totalQuestions} exercices</p>
+                    <p className="font-medium">{student.totalQuestions} {t("exercisesCount")}</p>
                   </div>
                 </div>
               </motion.div>

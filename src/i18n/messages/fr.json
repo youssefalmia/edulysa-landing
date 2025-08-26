@@ -1,0 +1,166 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "howItWorks": "Comment ça marche",
+    "progression": "Progression",
+    "parents": "Parents",
+    "stats": "Stats",
+    "exams": "Examens",
+    "pricing": "Nos tarifs",
+    "pricingBadge": "Gratuit",
+    "contact": "Contact",
+    "start": "Commencer",
+    "startNow": "Commencer maintenant"
+  },
+  "landing": {
+    "title": "Ta réussite commence ici.",
+    "subtitle": "Des exercices personnalisés et fun pour progresser à ton rythme.",
+    "iHaveAccount": "J'ai déjà un compte",
+    "resume": "Reprendre là où j'en étais",
+    "letsGo": "C'est parti !"
+  },
+  "how": {
+    "title": { "left": "Comment ça", "right": "fonctionne?" },
+    "step1": {
+      "title": "Choisis ton niveau scolaire",
+      "desc": "Sélectionne ta classe et accède à un contenu adapté au programme."
+    },
+    "step2": {
+      "title": "Accomplis des exercices ludiques",
+      "desc": "Fais des exercices interactifs, passe des niveaux et progresse en t'amusant."
+    },
+    "step3": {
+      "title": "Gagne de l’XP et des Lysa Gems",
+      "desc": "Réponds correctement, gagne de l'expérience et collecte des Lysa Gems."
+    },
+    "step4": {
+      "title": "Révisions et examens à débloquer",
+      "desc": "Utilise tes Lysa Gems pour accéder aux séries de révision et examens blancs."
+    }
+  },
+  "parents": {
+    "title": { "left": "Pour les", "right": "parents" },
+    "intro": "Avec Edulysa, votre enfant apprend en toute sécurité, à son rythme, et avec plaisir.",
+    "f1": {
+      "title": "Un programme conforme au système éducatif tunisien",
+      "desc": "Chaque exercice suit fidèlement les programmes officiels pour garantir une progression solide et adaptée."
+    },
+    "f2": {
+      "title": "Suivi en temps réel de ses progrès",
+      "desc": "Suivez l’évolution de votre enfant, identifiez ses points forts et les notions à renforcer."
+    },
+    "f3": {
+      "title": "Données protégées, esprit tranquille",
+      "desc": "Les informations personnelles sont protégées et conformes aux règles de confidentialité."
+    },
+    "f4": {
+      "title": "Créé avec des enseignants",
+      "desc": "Des enseignants ont participé pour garantir un contenu sérieux, pédagogique et motivant."
+    }
+  },
+  "progress": {
+    "title": { "left": "Système de", "right": "progression" },
+    "levelTitle": "Niveau Explorateur",
+    "xpProgress": "{current} / {total} XP",
+    "forLevel": "pour le niveau {level}",
+    "hearts": {
+      "title": "Cœurs restants",
+      "recharge": "Recharge dans {hours}h",
+      "desc": "On les utilise pour tenter des exercices. Tu perds un cœur en cas d'erreur."
+    },
+    "streak": {
+      "title": "Streak de jours actifs",
+      "current": "Streak en cours",
+      "desc": "Reste actif chaque jour pour débloquer des récompenses."
+    },
+    "gems": {
+      "title": "Lysa Gems",
+      "unlock": "Débloque des examens et séries",
+      "desc": "Gagne des Lysa Gems en jouant, en progressant, et en gardant ton streak."
+    }
+  },
+  "stats": {
+    "title": { "left": "Statistiques en", "right": "direct" },
+    "users": "Élèves inscrits",
+    "levels": "Niveaux créés",
+    "exercises": "Exercices complétés",
+    "top3": "🏆 Nos top 3 champions",
+    "exercisesCount": "exercices",
+    "grade": { "A": "Niveau A", "B": "Niveau B", "C": "Niveau C" }
+  },
+  "exams": {
+    "title": { "left": "Examens", "right": "interactifs" },
+    "subtitle": "Des examens réalistes avec correction immédiate pour progresser efficacement",
+    "f1": { "title": "📝 Simulation d'examen avec timer", "desc": "Des exercices chronométrés qui reproduisent les conditions réelles d'examen pour une préparation optimale." },
+    "f2": { "title": "✅ Correction immédiate après la fin de l'examen", "desc": "Feedback instantané avec explications détaillées pour comprendre ses erreurs et progresser rapidement." },
+    "f3": { "title": "📊 Note finale affichée avec échelle visuelle", "desc": "Visualisation claire des résultats avec un barème similaire aux examens réels." },
+    "f4": { "title": "🚦 Évaluation du niveau mise à jour automatiquement", "desc": "Adaptation continue de la difficulté des exercices en fonction des performances de l'élève." },
+    "f5": { "title": "💎 Débloque des examens avec tes Lysa Gems", "desc": "Utilise tes gems pour accéder à des examens spéciaux et gagner encore plus de récompenses." }
+  },
+  "finalCta": {
+    "title": { "left": "Prêt à", "middle": "transformer", "right": "ton apprentissage ?" },
+    "subtitle": { "line1": "Rejoins des centaines d'élèves tunisiens qui progressent tout en s'amusant.", "line2": "Commence ton aventure éducative dès aujourd'hui !" },
+    "cta": { "startFree": "Commencer gratuitement", "viewPacks": "Voir les packs" },
+    "badges": { "noCommitment": "Sans engagement", "allLevels": "Accès à tous les niveaux", "support": "Support pédagogique" }
+  },
+  "pricing": {
+    "title": "Packs Edulysa & Tarifs",
+    "subtitle": "Choisis tes matières et ta durée de paiement. Les remises s'appliquent automatiquement sur tous les abonnements payants.",
+    "builder": { "subjects": "Matières", "durationPrefix": "Abonnement sur" },
+    "common": { "months": "mois", "subjectSingular": "matière", "subjectsPlural": "matières" },
+    "subjectLabels": { "math": "Math", "fr": "Français", "en": "Anglais" },
+    "badge": { "popular": "POPULAIRE" },
+    "cycleLabels": { "1": "1 mois", "3": "3 mois", "6": "6 mois", "12": "1 an" },
+    "free": {
+      "name": "Pack Découverte",
+      "price": "Gratuit",
+      "boxEmojiLabel": "Boîte cadeau",
+      "tagline": "Idéal pour découvrir la plateforme",
+      "cta": "Commencer gratuitement",
+      "features": {
+        "hearts": "5 cœurs / jour (régénération 4h)",
+        "gems": "400 Lysa Gems de départ",
+        "standardLevels": "Accès aux niveaux standards",
+        "exerciseSeries": "Accès aux séries d'exercices",
+        "progressStats": "Statistiques de progression",
+        "interactiveExams": "Accès aux examens interactifs",
+        "earlyAccess": "Accès anticipé aux nouveautés"
+      }
+    },
+    "plans": {
+      "tagline": "Pour les élèves motivés",
+      "explorateur": {
+        "name": "Pack Explorateur",
+        "features": {
+          "hearts": "10 cœurs / jour (régénération 2h)",
+          "gems": "2000 Lysa Gems chaque mois",
+          "standardLevels": "Accès aux niveaux standards",
+          "exerciseSeries": "Accès aux séries d'exercices",
+          "progressStats": "Statistiques de progression",
+          "interactiveExams": "Accès aux examens interactifs",
+          "earlyAccess": "Accès anticipé aux nouveautés"
+        }
+      },
+      "legendaire": {
+        "name": "Pack Légendaire",
+        "features": {
+          "hearts": "20 cœurs / jour (régénération 1h)",
+          "gems": "3500 Lysa Gems chaque mois",
+          "standardLevels": "Accès aux niveaux standards",
+          "exerciseSeries": "Accès aux séries d'exercices",
+          "progressStats": "Statistiques de progression",
+          "interactiveExamsAll": "Accès à tous les examens interactifs",
+          "earlyAccess": "Accès anticipé aux nouveautés"
+        }
+      }
+    },
+    "perMonthFor": "Par mois pour {count} {subjects}",
+    "totalForPeriod": "Soit {total} DT / {period} pour {count} {subjects}",
+    "cta": { "chooseAtLeastOne": "Choisis au moins 1 matière", "chooseThisPlan": "Choisir cet abonnement" },
+    "reductionsNote": "Réductions automatiques selon le nombre de matières et la durée choisie."
+  },
+  "contact": {
+    "title": { "left": "Une question ? Un retour à nous faire ?", "right": "Contacte-nous ici :" },
+    "copyright": "Tous droits réservés."
+  }
+}

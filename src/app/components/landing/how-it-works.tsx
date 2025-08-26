@@ -3,37 +3,34 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { BookOpen, Award, Trophy, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function HowItWorks() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const t = useTranslations("how");
 
   const steps = [
     {
       icon: <BookOpen className="h-10 w-10 text-purple-500" />,
-      title: "🧠 Choisis ton niveau scolaire",
-      description:
-        "Sélectionne ta classe (7e, 8e, 9e, 1ère, etc.) et accède à un contenu adapté au programme.",
+      title: t("step1.title"),
+      description: t("step1.desc"),
     },
     {
       icon: <Sparkles className="h-10 w-10 text-yellow-500" />,
-      title: "🎮 Accomplis des exercices ludiques",
-      description:
-        "Fais des exercices interactifs, passe des niveaux et progresse tout en t’amusant.",
+      title: t("step2.title"),
+      description: t("step2.desc"),
     },
     {
       icon: <Award className="h-10 w-10 text-blue-500" />,
-      title: "💎 Gagne de l’XP et des Lysa Gems",
-      description:
-        "Réponds correctement, gagne de l'expérience, et collecte des Lysa Gems à chaque étape.",
+      title: t("step3.title"),
+      description: t("step3.desc"),
     },
     {
       icon: <Trophy className="h-10 w-10 text-green-500" />,
-      title: "🔓 Révisions et examens à débloquer",
-      description:
-        "Utilise tes Lysa Gems pour accéder à des séries de révision, des examens blancs et plus encore.",
+      title: t("step4.title"),
+      description: t("step4.desc"),
     },
   ];
-  
 
   const cardVariants = {
     offscreen: { opacity: 0, y: 50 },
@@ -50,19 +47,13 @@ export default function HowItWorks() {
   };
 
   return (
-    <div
-      id="how-it-works"
-      className="py-20 px-6 bg-gradient-to-b from-white to-blue-50"
-    >
+    <div id="how-it-works" className="py-20 px-6 bg-gradient-to-b from-white to-blue-50">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-          Comment ça <span className="text-blue-600">fonctionne</span> ?
+          {t("title.left")} <span className="text-blue-600">{t("title.right")}</span> 
         </h2>
 
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          ref={containerRef}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" ref={containerRef}>
           {steps.map((step, index) => (
             <motion.div
               key={index}
@@ -73,12 +64,8 @@ export default function HowItWorks() {
               variants={cardVariants}
               className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-blue-100 hover:border-blue-300 transform hover:-translate-y-1"
             >
-              <div className="bg-blue-50 p-4 rounded-xl inline-block mb-4">
-                {step.icon}
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-800">
-                {step.title}
-              </h3>
+              <div className="bg-blue-50 p-4 rounded-xl inline-block mb-4">{step.icon}</div>
+              <h3 className="text-xl font-bold mb-3 text-gray-800">{step.title}</h3>
               <p className="text-gray-600">{step.description}</p>
             </motion.div>
           ))}

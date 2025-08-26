@@ -2,13 +2,16 @@
 
 import { motion } from "framer-motion";
 import { Heart, Flame, Trophy, Gem, Clock } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function ProgressionSystem() {
+  const t = useTranslations("progress");
+
   return (
     <div className="py-20 px-6 bg-gradient-to-b from-blue-50 to-white">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-          Système de <span className="text-blue-600">progression</span>
+          {t("title.left")} <span className="text-blue-600">{t("title.right")}</span>
         </h2>
 
         <div className="bg-white rounded-3xl shadow-xl border-2 border-blue-200 p-6 md:p-10 max-w-4xl mx-auto">
@@ -34,9 +37,7 @@ export default function ProgressionSystem() {
             </motion.div>
 
             <div className="text-center md:text-left">
-              <h3 className="text-2xl font-bold text-gray-800">
-                Niveau Explorateur
-              </h3>
+              <h3 className="text-2xl font-bold text-gray-800">{t("levelTitle")}</h3>
               <div className="mt-2 bg-gray-200 rounded-full h-4 w-full max-w-xs">
                 <motion.div
                   initial={{ width: 0 }}
@@ -47,13 +48,13 @@ export default function ProgressionSystem() {
                 />
               </div>
               <div className="flex items-center text-sm text-gray-600 mt-1">
-                <span>650 / 1000 XP</span>
+                <span>{t("xpProgress", { current: 650, total: 1000 })}</span>
                 <img
                   src="/icons/exp.webp"
-                  alt="Icône XP"
+                  alt="XP"
                   className="ms-1 mb-0 w-5 h-5 inline-block"
                 />
-                <span className="ms-1">pour le niveau 13</span>
+                <span className="ms-1">{t("forLevel", { level: 13 })}</span>
               </div>
             </div>
           </div>
@@ -69,30 +70,20 @@ export default function ProgressionSystem() {
               className="bg-gradient-to-br from-pink-50 to-red-50 rounded-2xl p-6 border border-red-100 shadow-md"
             >
               <div className="flex items-center gap-3 mb-3">
-                {/* <Heart className="h-6 w-6 text-red-500 fill-red-500" /> */}
-                <img
-                  src="/icons/heart.png"
-                  alt="Streak Flame"
-                  className="w-8 h-8 -m-2 me-0"
-                />
-                <h4 className="font-bold text-gray-800">Cœurs restants</h4>
+                <img src="/icons/heart.png" alt="Heart" className="w-8 h-8 -m-2 me-0" />
+                <h4 className="font-bold text-gray-800">{t("hearts.title")}</h4>
               </div>
               <div className="flex gap-2">
                 {[1, 2, 3, 4].map((_, i) => (
-                  <Heart
-                    key={i}
-                    className="h-8 w-8 text-red-500 fill-red-500"
-                  />
+                  <Heart key={i} className="h-8 w-8 text-red-500 fill-red-500" />
                 ))}
                 <Heart key={5} className="h-8 w-8 text-gray-300" />
               </div>
               <div className="flex items-center gap-1 mt-2 text-sm text-gray-600">
                 <Clock className="h-4 w-4 text-gray-500" />
-                <span>Recharge dans 4h</span>
+                <span>{t("hearts.recharge", { hours: 4 })}</span>
               </div>
-              <p className="text-xs text-gray-500 mt-2">
-                On les utilise pour tenter des exercices. Tu perds un cœur en cas d'erreur.
-              </p>
+              <p className="text-xs text-gray-500 mt-2">{t("hearts.desc")}</p>
             </motion.div>
 
             {/* Streak */}
@@ -104,30 +95,20 @@ export default function ProgressionSystem() {
               className="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl p-6 border border-orange-100 shadow-md"
             >
               <div className="flex items-center gap-3 mb-3">
-                <img
-                  src="/icons/streakfire.webp"
-                  alt="Streak Flame"
-                  className="w-11 h-11 -m-2"
-                />
-                <h4 className="font-bold text-gray-800">
-                  Streak de jours actifs
-                </h4>
+                <img src="/icons/streakfire.webp" alt="Streak" className="w-11 h-11 -m-2" />
+                <h4 className="font-bold text-gray-800">{t("streak.title")}</h4>
               </div>
               <div className="flex items-end gap-1 h-16">
                 {[3, 5, 2, 4, 7, 6, 8].map((height, i) => (
                   <div
                     key={i}
-                    className={`w-6 rounded-t-md ${
-                      i === 6 ? "bg-orange-500" : "bg-orange-300"
-                    }`}
+                    className={`w-6 rounded-t-md ${i === 6 ? "bg-orange-500" : "bg-orange-300"}`}
                     style={{ height: `${height * 10}%` }}
                   />
                 ))}
               </div>
-              <p className="text-sm text-gray-600 mt-2">🔥 Streak en cours</p>
-              <p className="text-xs text-gray-500 mt-1">
-                Reste actif chaque jour pour débloquer des récompenses.
-              </p>
+              <p className="text-sm text-gray-600 mt-2">🔥 {t("streak.current")}</p>
+              <p className="text-xs text-gray-500 mt-1">{t("streak.desc")}</p>
             </motion.div>
 
             {/* Gems */}
@@ -139,52 +120,17 @@ export default function ProgressionSystem() {
               className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border border-purple-100 shadow-md"
             >
               <div className="flex items-center gap-3 mb-3">
-                <img
-                  src="/icons/lysagem.webp"
-                  alt="Magical Gem"
-                  className="w-10 h-10 -m-3"
-                />
-                <h4 className="font-bold text-gray-800">Lysa Gems</h4>
+                <img src="/icons/lysagem.webp" alt="Gem" className="w-10 h-10 -m-3" />
+                <h4 className="font-bold text-gray-800">{t("gems.title")}</h4>
               </div>
               <p className="text-3xl font-bold text-sky-600">1120</p>
               <div className="flex items-center gap-2 mt-2">
                 <Trophy className="h-5 w-5 text-yellow-500" />
-                <p className="text-sm text-gray-600">
-                  Débloque des examens et séries
-                </p>
+                <p className="text-sm text-gray-600">{t("gems.unlock")}</p>
               </div>
-              <p className="text-xs text-gray-500 mt-1">
-                Gagne des Lysa Gems en jouant, en progressant, et en gardant ton streak.
-              </p>
+              <p className="text-xs text-gray-500 mt-1">{t("gems.desc")}</p>
             </motion.div>
           </div>
-
-          {/* Achievements */}
-          {/* <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="mt-8"
-          >
-            <h4 className="font-bold text-gray-800 mb-4">Succès débloqués</h4>
-            <div className="flex flex-wrap gap-4">
-              {["🚀", "🧠", "⭐", "🔥", "💯"].map((emoji, i) => (
-                <div
-                  key={i}
-                  className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center text-2xl shadow-md"
-                >
-                  {emoji}
-                </div>
-              ))}
-              <div className="w-14 h-14 rounded-full bg-gray-200 flex items-center justify-center text-2xl opacity-50">
-                🏆
-              </div>
-              <div className="w-14 h-14 rounded-full bg-gray-200 flex items-center justify-center text-2xl opacity-50">
-                🎯
-              </div>
-            </div>
-          </motion.div> */}
         </div>
       </div>
     </div>

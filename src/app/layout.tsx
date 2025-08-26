@@ -1,6 +1,7 @@
 
 import { Nunito } from "next/font/google";
 import "./globals.css";
+import ClientLocaleProvider from "../i18n/ClientLocaleProvider";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -14,18 +15,16 @@ export const metadata = {
     "Apprends en t’amusant grâce à des exercices interactifs et personnalisés. EduLysa suit le programme tunisien et t’aide à progresser à ton rythme.",
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${nunito.variable} ${nunito.variable} antialiased`}
-      >
-        {children}
+    <html lang="ar">
+      <body className={`${nunito.variable} ${nunito.variable} antialiased`}>
+        {/* Client locale provider sets html lang/dir and provides i18n messages */}
+        <ClientLocaleProvider>{children}</ClientLocaleProvider>
       </body>
     </html>
   );

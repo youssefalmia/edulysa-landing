@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { useLocale } from "@/i18n/use-locale";
 import {
   Check,
   X,
@@ -111,6 +113,7 @@ const PLAN_DEFS = {
 type PlanKey = keyof typeof PLAN_DEFS;
 
 export default function Pricing() {
+  const t = useTranslations("pricing");
   const handleSeeLandingClick = () => {
     const landingSection = document.querySelector("#landing");
     const startButton = document.querySelector("#start-button");
@@ -118,6 +121,7 @@ export default function Pricing() {
     landingSection.scrollIntoView({ behavior: "smooth" });
   };
   const [showInfo, setShowInfo] = useState(false);
+  const { locale } = useLocale();
 
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(["math"]);
   const [cycle, setCycle] = useState(CYCLE_OPTIONS[0]); // segmented control default
@@ -143,7 +147,7 @@ export default function Pricing() {
     },
   };
 
-  const plural = (n: number) => (n > 1 ? "matières" : "matière");
+  const plural = (n: number) => (n > 1 ? t("common.subjectsPlural") : t("common.subjectSingular"));
 
 // helper: round to 1 decimal
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -181,51 +185,51 @@ const computePrice = (stepPrices: number[]) => {
         className={`bg-gradient-to-r from-gray-200 to-gray-100 p-6 flex items-center justify-between ${HEADER_H}`}
       >
         <div className="flex flex-col justify-center">
-          <h3 className="text-xl font-bold text-gray-800">Pack Découverte</h3>
+          <h3 className="text-xl font-bold text-gray-800">{t("free.name")}</h3>
           <div className="flex items-end mt-1 gap-2">
             <span className="text-2xl mt-3 mb-2 font-extrabold text-gray-900">
-              Gratuit
+              {t("free.price")}
             </span>
           </div>
         </div>
-        <div className="text-4xl">📦</div>
+        <div className="text-4xl" aria-label={t("free.boxEmojiLabel")} role="img">📦</div>
       </div>
       <div className="p-6">
-        <p className="text-gray-600 mb-6">Idéal pour découvrir la plateforme</p>
+        <p className="text-gray-600 mb-6">{t("free.tagline")}</p>
         <ul className="space-y-3 mb-8">
           {[
             {
-              text: "5 cœurs / jour (régénération 4h)",
+              text: t("free.features.hearts"),
               icon: <Heart className="h-4 w-4 text-red-500" />,
               included: true,
             },
             {
-              text: "400 Lysa Gems de départ",
+              text: t("free.features.gems"),
               icon: <Gem className="h-4 w-4 text-purple-500" />,
               included: true,
             },
             {
-              text: "Accès aux niveaux standards",
+              text: t("free.features.standardLevels"),
               icon: <Trophy className="h-4 w-4 text-yellow-500" />,
               included: true,
             },
             {
-              text: "Accès aux séries d'exercices",
+              text: t("free.features.exerciseSeries"),
               icon: <BarChart3 className="h-4 w-4 text-blue-500" />,
               included: true,
             },
             {
-              text: "Statistiques de progression",
+              text: t("free.features.progressStats"),
               icon: <BarChart3 className="h-4 w-4 text-green-500" />,
               included: true,
             },
             {
-              text: "Accès aux examens interactifs",
+              text: t("free.features.interactiveExams"),
               icon: <Zap className="h-4 w-4 text-orange-500" />,
               included: false,
             },
             {
-              text: "Accès anticipé aux nouveautés",
+              text: t("free.features.earlyAccess"),
               icon: <Zap className="h-4 w-4 text-pink-500" />,
               included: false,
             },
@@ -253,7 +257,7 @@ const computePrice = (stepPrices: number[]) => {
           onClick={handleSeeLandingClick}
           className="w-full py-3 text-white rounded-full font-bold bg-gray-500 hover:bg-gray-600 active:scale-95 transition"
         >
-          Commencer gratuitement
+          {t("free.cta")}
         </button>
       </div>
     </motion.div>
@@ -267,78 +271,22 @@ const computePrice = (stepPrices: number[]) => {
     const features =
       planKey === "explorateur"
         ? [
-            {
-              text: "10 cœurs / jour (régénération 2h)",
-              icon: <Heart className="h-4 w-4 text-red-500" />,
-              included: true,
-            },
-            {
-              text: "2000 Lysa Gems chaque mois",
-              icon: <Gem className="h-4 w-4 text-purple-500" />,
-              included: true,
-            },
-            {
-              text: "Accès aux niveaux standards",
-              icon: <Trophy className="h-4 w-4 text-yellow-500" />,
-              included: true,
-            },
-            {
-              text: "Accès aux séries d'exercices",
-              icon: <BarChart3 className="h-4 w-4 text-blue-500" />,
-              included: true,
-            },
-            {
-              text: "Statistiques de progression",
-              icon: <BarChart3 className="h-4 w-4 text-green-500" />,
-              included: true,
-            },
-            {
-              text: "Accès aux examens interactifs",
-              icon: <Zap className="h-4 w-4 text-orange-500" />,
-              included: true,
-            },
-            {
-              text: "Accès anticipé aux nouveautés",
-              icon: <Zap className="h-4 w-4 text-pink-500" />,
-              included: false,
-            },
+            { text: t("plans.explorateur.features.hearts"), icon: <Heart className="h-4 w-4 text-red-500" />, included: true },
+            { text: t("plans.explorateur.features.gems"), icon: <Gem className="h-4 w-4 text-purple-500" />, included: true },
+            { text: t("plans.explorateur.features.standardLevels"), icon: <Trophy className="h-4 w-4 text-yellow-500" />, included: true },
+            { text: t("plans.explorateur.features.exerciseSeries"), icon: <BarChart3 className="h-4 w-4 text-blue-500" />, included: true },
+            { text: t("plans.explorateur.features.progressStats"), icon: <BarChart3 className="h-4 w-4 text-green-500" />, included: true },
+            { text: t("plans.explorateur.features.interactiveExams"), icon: <Zap className="h-4 w-4 text-orange-500" />, included: true },
+            { text: t("plans.explorateur.features.earlyAccess"), icon: <Zap className="h-4 w-4 text-pink-500" />, included: false },
           ]
         : [
-            {
-              text: "20 cœurs / jour (régénération 1h)",
-              icon: <Heart className="h-4 w-4 text-red-500" />,
-              included: true,
-            },
-            {
-              text: "3500 Lysa Gems chaque mois",
-              icon: <Gem className="h-4 w-4 text-purple-500" />,
-              included: true,
-            },
-            {
-              text: "Accès aux niveaux standards",
-              icon: <Trophy className="h-4 w-4 text-yellow-500" />,
-              included: true,
-            },
-            {
-              text: "Accès aux séries d'exercices",
-              icon: <BarChart3 className="h-4 w-4 text-blue-500" />,
-              included: true,
-            },
-            {
-              text: "Statistiques de progression",
-              icon: <BarChart3 className="h-4 w-4 text-green-500" />,
-              included: true,
-            },
-            {
-              text: "Accès à tous les examens interactifs",
-              icon: <Zap className="h-4 w-4 text-orange-500" />,
-              included: true,
-            },
-            {
-              text: "Accès anticipé aux nouveautés",
-              icon: <Zap className="h-4 w-4 text-pink-500" />,
-              included: true,
-            },
+            { text: t("plans.legendaire.features.hearts"), icon: <Heart className="h-4 w-4 text-red-500" />, included: true },
+            { text: t("plans.legendaire.features.gems"), icon: <Gem className="h-4 w-4 text-purple-500" />, included: true },
+            { text: t("plans.legendaire.features.standardLevels"), icon: <Trophy className="h-4 w-4 text-yellow-500" />, included: true },
+            { text: t("plans.legendaire.features.exerciseSeries"), icon: <BarChart3 className="h-4 w-4 text-blue-500" />, included: true },
+            { text: t("plans.legendaire.features.progressStats"), icon: <BarChart3 className="h-4 w-4 text-green-500" />, included: true },
+            { text: t("plans.legendaire.features.interactiveExamsAll"), icon: <Zap className="h-4 w-4 text-orange-500" />, included: true },
+            { text: t("plans.legendaire.features.earlyAccess"), icon: <Zap className="h-4 w-4 text-pink-500" />, included: true },
           ];
 
     return (
@@ -349,7 +297,7 @@ const computePrice = (stepPrices: number[]) => {
         {planKey === "explorateur" && (
           <div className="absolute top-0 right-0">
             <div className="bg-yellow-400 text-xs font-bold px-3 py-1 rounded-bl-lg text-white shadow-md">
-              POPULAIRE
+              {t("badge.popular")}
             </div>
           </div>
         )}
@@ -359,7 +307,7 @@ const computePrice = (stepPrices: number[]) => {
           className={`bg-gradient-to-r ${plan.color.header} p-6 flex items-center justify-between ${HEADER_H}`}
         >
           <div>
-            <h3 className="text-xl font-bold text-gray-800">{plan.name}</h3>
+            <h3 className="text-xl font-bold text-gray-800">{t(`plans.${planKey}.name`)}</h3>
 
             {/* Main price */}
             <div className="mt-1 relative inline-block">
@@ -368,7 +316,12 @@ const computePrice = (stepPrices: number[]) => {
               </span>
               {/* Crossed ref price pinned top-right of this block */}
               {refPerMonth > perMonth && (
-                <span className="absolute -top-0 -right-14 text-base font-bold text-red-500 line-through">
+                <span
+                  className={[
+                    "absolute -top-0 text-base font-bold text-red-500 line-through",
+                    locale === "ar" ? "-left-14" : "-right-14",
+                  ].join(" ")}
+                >
                   {formatPrice(refPerMonth)} DT
                 </span>
               )}
@@ -376,19 +329,17 @@ const computePrice = (stepPrices: number[]) => {
 
             {/* Units/explanation under the price */}
             <div className="mt-1 text-xs font-semibold text-gray-700">
-              Par mois pour {subjectCount} {plural(subjectCount)}
+              {t("perMonthFor", {count: subjectCount, subjects: plural(subjectCount)})}
             </div>
 
             {/* Total line stays minimal */}
             {cycle.months > 1 &&<div className="mt-1 text-xs text-gray-700">
-              Soit <span className="font-bold">{formatPrice(total)} DT{" "}</span>
-              <span className="text-gray-600">
-                /{" "}
-                {(cycle.months as number) === 12
-                  ? "1 an"
-                  : `${cycle.months} mois`}{" "}
-                pour {subjectCount} {plural(subjectCount)}
-              </span>
+              {t("totalForPeriod", {
+                total: formatPrice(total),
+                period: (cycle.months as number) === 12 ? t("cycleLabels.12") : t(`cycleLabels.${cycle.months}`),
+                count: subjectCount,
+                subjects: plural(subjectCount)
+              })}
             </div>}
           </div>
 
@@ -425,7 +376,7 @@ const computePrice = (stepPrices: number[]) => {
             </div>
           )}
 
-          <p className="text-gray-600 mb-6">Pour les élèves motivés</p>
+          <p className="text-gray-600 mb-6">{t("plans.tagline")}</p>
           <ul className="space-y-3 mb-8">
             {features.map((f, i) => (
               <li key={i} className="flex items-start">
@@ -457,7 +408,7 @@ const computePrice = (stepPrices: number[]) => {
               disabled ? "opacity-60 cursor-not-allowed" : ""
             } transform active:scale-95`}
           >
-            {disabled ? "Choisis au moins 1 matière" : "Choisir cet abonnement"}
+            {disabled ? t("cta.chooseAtLeastOne") : t("cta.chooseThisPlan")}
           </button>
         </div>
 
@@ -492,11 +443,10 @@ const computePrice = (stepPrices: number[]) => {
     >
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">
-          <span className="text-blue-600">💎</span> Packs Edulysa & Tarifs
+          <span className="text-blue-600">💎</span> {t("title")}
         </h2>
         <p className="text-center text-gray-600 max-w-2xl mx-auto mb-8">
-          Choisis tes matières et ta durée de paiement. Les remises s'appliquent
-          automatiquement sur tous les abonnements payants.
+          {t("subtitle")}
         </p>
 
         {/* Builder (outside packs) */}
@@ -504,7 +454,7 @@ const computePrice = (stepPrices: number[]) => {
           {/* Subjects: chips (add-ons) */}
           <div className="w-full max-w-3xl">
             <div className="text-xs font-semibold text-gray-700 mb-2">
-              Matières
+              {t("builder.subjects")}
             </div>
             <div className="flex flex-wrap gap-2">
               {SUBJECTS.map((s) => (
@@ -517,7 +467,7 @@ const computePrice = (stepPrices: number[]) => {
                       : "bg-white text-gray-700 hover:bg-gray-50"
                   }`}
                 >
-                  {s.emoji} {s.label}
+                  {s.emoji} {t(`subjectLabels.${s.key}`)}
                 </button>
               ))}
             </div>
@@ -526,7 +476,7 @@ const computePrice = (stepPrices: number[]) => {
           {/* Duration: segmented control (single choice, not add-ons) */}
           <div className="w-full max-w-3xl">
             <div className="text-xs font-semibold text-gray-700 mb-2">
-              Abonnement sur {cycle.months} mois
+              {t("builder.durationPrefix")} {t(`cycleLabels.${cycle.months}`)}
             </div>
             <div
               role="tablist"
@@ -547,7 +497,7 @@ const computePrice = (stepPrices: number[]) => {
                         : "bg-white text-gray-700 hover:bg-gray-50"
                     }`}
                   >
-                    {c.label}
+                    {t(`cycleLabels.${c.months}`)}
                     <span
                       className={`text-xs font-bold ${
                         selected ? "text-blue-100" : "text-green-600"
@@ -575,8 +525,7 @@ const computePrice = (stepPrices: number[]) => {
 
         <div className="mt-8 text-center">
           <p className="text-gray-600 text-sm">
-            Réductions automatiques selon le nombre de matières et la durée
-            choisie.
+            {t("reductionsNote")}
           </p>
         </div>
       </div>

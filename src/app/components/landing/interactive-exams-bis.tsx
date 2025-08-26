@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion"
 import { CheckCircle, Clock, BarChart, Activity, Gem } from "lucide-react"
+import { useTranslations } from "next-intl";
 
 export default function InteractiveExams() {
+  const t = useTranslations("exams");
   const featureVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -31,10 +33,10 @@ export default function InteractiveExams() {
     <div className="py-20 px-6 bg-gradient-to-b from-white to-blue-50">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">
-          Examens <span className="text-blue-600">interactifs</span>
+          {t("title.left")} <span className="text-blue-600">{t("title.right")}</span>
         </h2>
         <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-          Des exercices réalistes avec correction immédiate pour progresser efficacement
+          {t("subtitle")}
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -124,33 +126,28 @@ export default function InteractiveExams() {
             {[
               {
                 icon: <Clock className="h-8 w-8 text-blue-500" />,
-                title: "📝 Simulation d'examen avec timer",
-                description:
-                  "Des exercices chronométrés qui reproduisent les conditions réelles d'examen pour une préparation optimale.",
+                title: t("f1.title"),
+                description: t("f1.desc"),
               },
               {
                 icon: <CheckCircle className="h-8 w-8 text-green-500" />,
-                title: "✅ Correction immédiate après chaque question",
-                description:
-                  "Feedback instantané avec explications détaillées pour comprendre ses erreurs et progresser rapidement.",
+                title: t("f2.title"),
+                description: t("f2.desc"),
               },
               {
                 icon: <BarChart className="h-8 w-8 text-purple-500" />,
-                title: "📊 Note finale affichée avec échelle visuelle",
-                description:
-                  "Visualisation claire des résultats et positionnement par rapport aux objectifs d'apprentissage.",
+                title: t("f3.title"),
+                description: t("f3.desc"),
               },
               {
                 icon: <Activity className="h-8 w-8 text-orange-500" />,
-                title: "🚦 Évaluation du niveau mise à jour automatiquement",
-                description:
-                  "Adaptation continue de la difficulté des exercices en fonction des performances de l'élève.",
+                title: t("f4.title"),
+                description: t("f4.desc"),
               },
               {
                 icon: <Gem className="h-8 w-8 text-purple-500" />,
-                title: "💎 Débloque des examens avec tes Lysa Gems",
-                description:
-                  "Utilise tes gems pour accéder à des examens spéciaux et gagner encore plus de récompenses.",
+                title: t("f5.title", { default: "💎 Débloque des examens avec tes Lysa Gems" }),
+                description: t("f5.desc", { default: "Utilise tes gems pour accéder à des examens spéciaux et gagner encore plus de récompenses." }),
               },
             ].map((feature, index) => (
               <motion.div

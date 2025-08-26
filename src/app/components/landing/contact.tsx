@@ -2,8 +2,11 @@
 
 import { motion } from "framer-motion"
 import { Mail, Facebook, Instagram } from "lucide-react"
+import { useTranslations } from "next-intl";
 
 export default function Contact() {
+  const t = useTranslations("contact");
+
   const contactLinks = [
     {
       icon: <Mail className="h-5 w-5" />,
@@ -35,7 +38,7 @@ export default function Contact() {
           viewport={{ once: true }}
         >
           <h3 className="text-2xl font-bold mb-6 text-gray-800">
-            Une question ? Un retour à nous faire ? <span className="text-blue-600">Contacte-nous ici :</span>
+            {t("title.left")} <span className="text-blue-600">{t("title.right")}</span>
           </h3>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 mt-8">
@@ -60,7 +63,7 @@ export default function Contact() {
             ))}
           </div>
 
-          <p className="text-sm text-gray-600 mt-10">© {new Date().getFullYear()} Edulysa. Tous droits réservés.</p>
+          <p className="text-sm text-gray-600 mt-10">© {new Date().getFullYear()} Edulysa. {t("copyright")}</p>
         </motion.div>
       </div>
     </div>

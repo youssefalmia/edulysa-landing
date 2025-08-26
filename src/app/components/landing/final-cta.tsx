@@ -3,9 +3,11 @@
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Gem, Heart } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function FinalCta() {
   const router = useRouter();
+  const t = useTranslations("finalCta");
 
   const handlePricingClick = () => {
     // Scroll to the next section instead of showing mascot greeting
@@ -59,12 +61,11 @@ export default function FinalCta() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900">
-            Prêt à <span className="text-blue-600">transformer</span> ton
-            apprentissage ?
+            {t("title.left")} <span className="text-blue-600">{t("title.middle")}</span> {t("title.right")}
           </h2>
           <p className="text-lg text-gray-700 mb-10 max-w-2xl mx-auto">
-            Rejoins des centaines d'élèves tunisiens qui progressent tout en s'amusant.
-            Commence ton aventure éducative dès aujourd'hui !
+            {t("subtitle.line1")}<br />
+            {t("subtitle.line2")}
           </p>
 
           <div className="relative">
@@ -92,26 +93,26 @@ export default function FinalCta() {
                 onClick={handleSeeLandingClick}
                 className="px-8 py-4 text-xl font-bold text-white bg-blue-500 rounded-full shadow-lg transition-transform transform hover:scale-105 active:scale-95 border-4 border-blue-600 hover:bg-blue-400 hover:shadow-xl flex items-center justify-center gap-2"
               >
-                <Gem className="h-5 w-5" /> Commencer gratuitement
+                <Gem className="h-5 w-5" /> {t("cta.startFree")}
               </button>
               <button
                 onClick={handlePricingClick}
                 className="px-8 py-4 text-xl font-bold text-white bg-purple-500 rounded-full shadow-lg transition-transform transform hover:scale-105 active:scale-95 border-4 border-purple-600 hover:bg-purple-400 hover:shadow-xl flex items-center justify-center gap-2"
               >
-                <Heart className="h-5 w-5" /> Voir les packs
+                <Heart className="h-5 w-5" /> {t("cta.viewPacks")}
               </button>
             </div>
           </div>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4 text-sm text-gray-600">
             <span className="flex items-center gap-1">
-              <span className="text-blue-500">✓</span> Sans engagement
+              <span className="text-blue-500">✓</span> {t("badges.noCommitment")}
             </span>
             <span className="flex items-center gap-1">
-              <span className="text-blue-500">✓</span> Accès à tous les niveaux
+              <span className="text-blue-500">✓</span> {t("badges.allLevels")}
             </span>
             <span className="flex items-center gap-1">
-              <span className="text-blue-500">✓</span> Support pédagogique
+              <span className="text-blue-500">✓</span> {t("badges.support")}
             </span>
           </div>
         </motion.div>
